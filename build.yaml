@@ -72,6 +72,21 @@ include:
     snippet: zmk-usb-logging
     cmake-args: -DCONFIG_ZMK_LOG_LEVEL_DBG=y -DCONFIG_NEXUS_TRACKPAD_LOG_LEVEL_DBG=y
     artifact-name: nexus_touchpad_dongle_probe
+  # TEMPORARY: the touchpad's link to the dongle drops ~0.5 s after every
+  # connect. Two suspects, one variant each (both log like the probe):
+  # 1m: radio kept at 1M (no switch to the faster, touchier 2M mode).
+  - board: nice_nano@2.0.0//zmk
+    shield: nexus_touchpad nexus_touchpad_dongle
+    snippet: zmk-usb-logging
+    cmake-args: -DCONFIG_ZMK_LOG_LEVEL_DBG=y -DCONFIG_BT_CTLR_PHY_2M=n
+    artifact-name: nexus_touchpad_dongle_test_1m
+  # rcclk: the nRF's own calibrated 32 kHz clock instead of the crystal, in
+  # case this board's crystal is off and the radio wakes at the wrong moment.
+  - board: nice_nano@2.0.0//zmk
+    shield: nexus_touchpad nexus_touchpad_dongle
+    snippet: zmk-usb-logging
+    cmake-args: -DCONFIG_ZMK_LOG_LEVEL_DBG=y -DCONFIG_CLOCK_CONTROL_NRF_K32SRC_RC=y
+    artifact-name: nexus_touchpad_dongle_test_rcclk
 
   # --- Halves. Neither compiles a single line of NEXUS. --------------------
   - board: nice_nano@2.0.0//zmk
