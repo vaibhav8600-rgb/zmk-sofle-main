@@ -37,7 +37,15 @@ manifest:
     # keyboard - check it before bumping anything.
     - name: nexus
       remote: vaibhav8600-rgb
-      revision: main
+      revision: feature/touchpad-peripheral
+    # NEXUS Touchpad, only for its dongle side: nexus_dongle.overlay includes
+    # its dts/nexus_touchpad/dongle.dtsi (the touchpad's input-split and
+    # shortcut keys). Its driver and screen code build only for the touchpad
+    # itself (CONFIG_NEXUS_TRACKPAD needs its devicetree node), so nothing of
+    # it is compiled here. Remove with the touchpad block in nexus_dongle.conf.
+    - name: nexus-touchpad
+      remote: vaibhav8600-rgb
+      revision: feature/dongle-peripheral
     - name: nice-view-gem #new entry
       remote: m165437 #new entry
       revision: main #new entry
