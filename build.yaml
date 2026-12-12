@@ -28,7 +28,9 @@ include:
   # is the transport it needs; CONFIG_ZMK_STUDIO=y and the BLE-transport
   # override live in config/nexus_dongle.conf.
   - board: nice_nano@2.0.0//zmk
-    shield: central_dongle nexus_dongle
+    # nexus_touchpad_central: the NEXUS Touchpad as a third peripheral (from
+    # the nexus-touchpad module). Remove it for a two-half dongle.
+    shield: central_dongle nexus_dongle nexus_touchpad_central
     snippet: studio-rpc-usb-uart
     artifact-name: nexus_dongle
 

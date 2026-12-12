@@ -37,28 +37,6 @@
     transform = <&default_transform>;
 };
 
-/*
- * The NEXUS Touchpad as a third peripheral (nexus_dongle.conf has the rest).
- * From the touchpad's module (west.yml): its input-split, a listener that
- * turns its events into this dongle's HID, and its shortcut pad keys, bound
- * to the same keys as on the touchpad on its own. Without a touchpad, delete
- * this include and the scaler below.
- */
-#include <nexus_touchpad/dongle.dtsi>
-#include <input/processors.dtsi>
-
-/*
- * Smooth scrolling (nexus_dongle.conf) reports scroll in 1/16 notches, so
- * mouse keys and the encoders' &inc_dec_msc, which send whole notches,
- * would scroll 16x slower. x16 here puts them back exactly where they were.
- * By path, not &msc_input_listener: that label is only defined later, by
- * behaviors.dtsi in the keymap, and the two merge into one node.
- */
-/ {
-    msc_input_listener {
-        input-processors = <&zip_scroll_scaler 16 1>;
-    };
-};
 
 /*
  * A second USB serial, for the NEXUS host companion (CONFIG_NEXUS_HOST_LINK).
