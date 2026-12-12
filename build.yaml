@@ -41,6 +41,14 @@ include:
   - board: nice_nano@2.0.0//zmk
     shield: nexus_touchpad nexus_touchpad_dongle
     artifact-name: nexus_touchpad_dongle
+  # The same with ZMK's and the trackpad's debug log on the touchpad's USB
+  # serial port (1D50:615F): whether the dongle subscribes to its input, and
+  # every event it sends. For fault finding only; flash the one above to use.
+  - board: nice_nano@2.0.0//zmk
+    shield: nexus_touchpad nexus_touchpad_dongle
+    snippet: zmk-usb-logging
+    cmake-args: -DCONFIG_ZMK_LOG_LEVEL_DBG=y -DCONFIG_NEXUS_TRACKPAD_LOG_LEVEL_DBG=y
+    artifact-name: nexus_touchpad_dongle_probe
 
   # --- Halves. Neither compiles a single line of NEXUS. --------------------
   - board: nice_nano@2.0.0//zmk
