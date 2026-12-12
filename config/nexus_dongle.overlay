@@ -37,7 +37,6 @@
     transform = <&default_transform>;
 };
 
-
 /*
  * A second USB serial, for the NEXUS host companion (CONFIG_NEXUS_HOST_LINK).
  *

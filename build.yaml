@@ -34,7 +34,6 @@ include:
     snippet: studio-rpc-usb-uart
     artifact-name: nexus_dongle
 
-
   # --- NEXUS Touchpad, as the dongle's third peripheral -------------------
   # Built here so one firmware.zip has everything: flash this to the
   # touchpad (after settings_reset, the first time), nexus_dongle to the
