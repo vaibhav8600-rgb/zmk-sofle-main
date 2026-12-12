@@ -32,6 +32,16 @@ include:
     snippet: studio-rpc-usb-uart
     artifact-name: nexus_dongle
 
+  # --- NEXUS Touchpad, as the dongle's third peripheral -------------------
+  # Built here so one firmware.zip has everything: flash this to the
+  # touchpad (after settings_reset, the first time), nexus_dongle to the
+  # dongle. The shield comes from the nexus-touchpad module in west.yml. Its
+  # standalone firmware (Bluetooth/USB straight to the computer) is built in
+  # the nexus-touchpad repo only.
+  - board: nice_nano@2.0.0//zmk
+    shield: nexus_touchpad nexus_touchpad_dongle
+    artifact-name: nexus_touchpad_dongle
+
   # --- Halves. Neither compiles a single line of NEXUS. --------------------
   - board: nice_nano@2.0.0//zmk
     shield: sofle_left_peripheral nice_view_adapter nice_view_gem
