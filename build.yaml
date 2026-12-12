@@ -6,18 +6,14 @@
 
 ---
 include:
-  # --- Existing Snake dongle. Unchanged, still the default build. ----------
-  - board: nice_nano@2.0.0//zmk
-    shield: central_dongle snake_adapter
-    artifact-name: snake_dongle
+  # The Snake dongle firmware (central_dongle snake_adapter) is no longer
+  # built: it outgrew the dongle's 0xAC000 flash limit and NEXUS replaced it.
+  # Its module stays in west.yml, as the keymap uses its behaviors.
 
   # --- NEXUS dongle -------------------------------------------------------
   # Same physical dongle, same central_dongle shield (kscan mock, matrix
   # transform, encoders, central role) - only the UI module differs, so the
-  # keymap resolves exactly as it does for the Snake build.
-  #
-  # Flash EITHER snake_dongle OR nexus_dongle, never both; they are two
-  # firmwares for one piece of hardware.
+  # keymap resolves exactly as it did for the Snake build.
   #
   # NOTE: the NEXUS module's own CI builds nexus_dongle + nexus_dongle_demo.
   # This entry is the first thing to build central_dongle + nexus_dongle
