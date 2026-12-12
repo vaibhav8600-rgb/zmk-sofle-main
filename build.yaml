@@ -32,28 +32,6 @@ include:
     snippet: studio-rpc-usb-uart
     artifact-name: nexus_dongle
 
-  # --- TEMPORARY: finding why the home screen stopped updating ------------
-  # Each is nexus_dongle with ONE of today's changes undone. Flash one, change
-  # layers, note whether the home screen follows, flash the next. Delete these
-  # three once the culprit is found.
-  # test1: two peripherals again (no third slot, no PAD card).
-  - board: nice_nano@2.0.0//zmk
-    shield: central_dongle nexus_dongle
-    snippet: studio-rpc-usb-uart
-    cmake-args: -DCONFIG_ZMK_SPLIT_BLE_CENTRAL_PERIPHERALS=2 -DCONFIG_BT_MAX_CONN=8 -DCONFIG_BT_MAX_PAIRED=9
-    artifact-name: nexus_dongle_test1_two_peripherals
-  # test2: smooth scrolling off.
-  - board: nice_nano@2.0.0//zmk
-    shield: central_dongle nexus_dongle
-    snippet: studio-rpc-usb-uart
-    cmake-args: -DCONFIG_ZMK_POINTING_SMOOTH_SCROLLING=n
-    artifact-name: nexus_dongle_test2_no_smooth_scroll
-  # test3: your splash image back instead of the drawn badge.
-  - board: nice_nano@2.0.0//zmk
-    shield: central_dongle nexus_dongle
-    snippet: studio-rpc-usb-uart
-    cmake-args: -DCONFIG_NEXUS_SPLASH_IMAGE=\"nexus/splash/splash.png\" -DCONFIG_NEXUS_SPLASH_MAX_DIM=216
-    artifact-name: nexus_dongle_test3_splash_image
 
   # --- NEXUS Touchpad, as the dongle's third peripheral -------------------
   # Built here so one firmware.zip has everything: flash this to the
@@ -72,21 +50,6 @@ include:
     snippet: zmk-usb-logging
     cmake-args: -DCONFIG_ZMK_LOG_LEVEL_DBG=y -DCONFIG_NEXUS_TRACKPAD_LOG_LEVEL_DBG=y
     artifact-name: nexus_touchpad_dongle_probe
-  # TEMPORARY: the touchpad's link to the dongle drops ~0.5 s after every
-  # connect. Two suspects, one variant each (both log like the probe):
-  # 1m: radio kept at 1M (no switch to the faster, touchier 2M mode).
-  - board: nice_nano@2.0.0//zmk
-    shield: nexus_touchpad nexus_touchpad_dongle
-    snippet: zmk-usb-logging
-    cmake-args: -DCONFIG_ZMK_LOG_LEVEL_DBG=y -DCONFIG_BT_CTLR_PHY_2M=n
-    artifact-name: nexus_touchpad_dongle_test_1m
-  # rcclk: the nRF's own calibrated 32 kHz clock instead of the crystal, in
-  # case this board's crystal is off and the radio wakes at the wrong moment.
-  - board: nice_nano@2.0.0//zmk
-    shield: nexus_touchpad nexus_touchpad_dongle
-    snippet: zmk-usb-logging
-    cmake-args: -DCONFIG_ZMK_LOG_LEVEL_DBG=y -DCONFIG_CLOCK_CONTROL_NRF_K32SRC_RC=y
-    artifact-name: nexus_touchpad_dongle_test_rcclk
 
   # --- Halves. Neither compiles a single line of NEXUS. --------------------
   - board: nice_nano@2.0.0//zmk
