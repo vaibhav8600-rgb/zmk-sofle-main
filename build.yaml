@@ -6,18 +6,14 @@
 
 ---
 include:
-  # --- Existing Snake dongle. Unchanged, still the default build. ----------
-  - board: nice_nano@2.0.0//zmk
-    shield: central_dongle snake_adapter
-    artifact-name: snake_dongle
+  # The Snake dongle firmware (central_dongle snake_adapter) is no longer
+  # built: it outgrew the dongle's 0xAC000 flash limit and NEXUS replaced it.
+  # Its module stays in west.yml, as the keymap uses its behaviors.
 
   # --- NEXUS dongle -------------------------------------------------------
   # Same physical dongle, same central_dongle shield (kscan mock, matrix
   # transform, encoders, central role) - only the UI module differs, so the
-  # keymap resolves exactly as it does for the Snake build.
-  #
-  # Flash EITHER snake_dongle OR nexus_dongle, never both; they are two
-  # firmwares for one piece of hardware.
+  # keymap resolves exactly as it did for the Snake build.
   #
   # NOTE: the NEXUS module's own CI builds nexus_dongle + nexus_dongle_demo.
   # This entry is the first thing to build central_dongle + nexus_dongle
@@ -28,9 +24,29 @@ include:
   # is the transport it needs; CONFIG_ZMK_STUDIO=y and the BLE-transport
   # override live in config/nexus_dongle.conf.
   - board: nice_nano@2.0.0//zmk
-    shield: central_dongle nexus_dongle
+    # nexus_touchpad_central: the NEXUS Touchpad as a third peripheral (from
+    # the nexus-touchpad module). Remove it for a two-half dongle.
+    shield: central_dongle nexus_dongle nexus_touchpad_central
     snippet: studio-rpc-usb-uart
     artifact-name: nexus_dongle
+
+  # --- NEXUS Touchpad, as the dongle's third peripheral -------------------
+  # Built here so one firmware.zip has everything: flash this to the
+  # touchpad (after settings_reset, the first time), nexus_dongle to the
+  # dongle. The shield comes from the nexus-touchpad module in west.yml. Its
+  # standalone firmware (Bluetooth/USB straight to the computer) is built in
+  # the nexus-touchpad repo only.
+  - board: nice_nano@2.0.0//zmk
+    shield: nexus_touchpad nexus_touchpad_dongle
+    artifact-name: nexus_touchpad_dongle
+  # The same with ZMK's and the trackpad's debug log on the touchpad's USB
+  # serial port (1D50:615F): whether the dongle subscribes to its input, and
+  # every event it sends. For fault finding only; flash the one above to use.
+  - board: nice_nano@2.0.0//zmk
+    shield: nexus_touchpad nexus_touchpad_dongle
+    snippet: zmk-usb-logging
+    cmake-args: -DCONFIG_ZMK_LOG_LEVEL_DBG=y -DCONFIG_NEXUS_TRACKPAD_LOG_LEVEL_DBG=y
+    artifact-name: nexus_touchpad_dongle_probe
 
   # --- Halves. Neither compiles a single line of NEXUS. --------------------
   - board: nice_nano@2.0.0//zmk
