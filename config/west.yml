@@ -45,7 +45,7 @@ manifest:
     # nothing of it is compiled into the dongle or the halves.
     - name: nexus-touchpad
       remote: vaibhav8600-rgb
-      revision: main
+      revision: fix/dashboard-jump
     - name: nice-view-gem #new entry
       remote: m165437 #new entry
       revision: main #new entry
